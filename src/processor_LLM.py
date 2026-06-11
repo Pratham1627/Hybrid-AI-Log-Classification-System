@@ -9,21 +9,24 @@ load_dotenv()
 groq = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 def classify_with_LLM(log_message):
-    prompt = f'''Classify the log message into one of these categories:
-    (1) Workflow Error, (2)Deprecation Warning.
-     If oyu can't figure out a category, return "Unclassified".
-     Only return the category name. No preamble.
-     Log message: {log_message}'''
-    chat_completion = groq.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt,
-            }
-        ]
-    )
-    return chat_completion.choices[0].message.content
+    try:
+        prompt = f'''Classify the log message into one of these categories:
+        (1) Workflow Error, (2)Deprecation Warning.
+        If you can't figure out a category, return "Unclassified".
+        Only return the category name. No preamble.
+        Log message: {log_message}'''
+        chat_completion = groq.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ]
+        )
+        return chat_completion.choices[0].message.content
+    except Exception as e:
+        return "Unclassified"
 
 
 if __name__ == "__main__":
