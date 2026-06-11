@@ -1,14 +1,15 @@
 ---
-title: Streamlit Template Space
+title: Hybrid AI Log Classification System
 emoji: 🚀
 colorFrom: red
 colorTo: red
 sdk: docker
 app_port: 8501
 tags:
-  - streamlit
+- streamlit
 pinned: false
-short_description: Streamlit template space
+short_description: Hybrid AI Log Classifier using Regex, ML and LLM
+license: mit
 ---
 
 # Welcome to Streamlit!
