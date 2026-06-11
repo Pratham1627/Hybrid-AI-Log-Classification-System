@@ -3,8 +3,8 @@ title: Hybrid AI Log Classification System
 emoji: 🚀
 colorFrom: red
 colorTo: red
-sdk: docker
-app_port: 8501
+sdk: streamlit
+app_file: src/streamlit_app.py
 tags:
 - streamlit
 pinned: false
