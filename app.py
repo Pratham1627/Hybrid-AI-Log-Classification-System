@@ -1,9 +1,8 @@
 import streamlit as st
-import requests
-import io
+from classify import classify
 import pandas as pd
 
-API_URL = "http://127.0.0.1:8000/classify/"
+
 
 # Page configuration (must be before other Streamlit UI code)
 st.set_page_config(
@@ -39,52 +38,19 @@ if uploaded_file:
 
     if st.button("Classify Logs"):
         with st.spinner("Classifying logs..."):
+            df_preview["target_label"] = classify(list(zip(df_preview["source"], df_preview["log_message"])))
 
-            uploaded_file.seek(0)
-            files = {
-                "file": (
-                    uploaded_file.name,
-                    uploaded_file.read(),
-                    "text/csv"
-                )
-            }
+            st.success("Classification Completed Successfully!")
+            st.metric("Logs Processed", len(df_preview))
+            st.subheader("Classification Results")
+            st.dataframe(df_preview)
+            st.subheader("Label Distribution")
+            st.bar_chart(df_preview["target_label"].value_counts())
 
-            response = requests.post(
-                API_URL,
-                files=files
+            csv = df_preview.to_csv(index=False).encode("utf-8")
+            st.download_button(
+                label="Download Classified CSV",
+                data=csv,
+                file_name="classified_logs.csv",
+                mime="text/csv"
             )
-
-            if response.status_code == 200:
-                st.success("Classification Completed Successfully!")
-
-                df = pd.read_csv(io.BytesIO(response.content))
-
-                # Step 4: Show total logs processed
-                st.metric(
-                    "Logs Processed",
-                    len(df)
-                )
-
-                # Show classified results
-                st.subheader("Classification Results")
-                st.dataframe(df)
-
-                # Step 5: Show label distribution
-                st.subheader("Label Distribution")
-
-                st.bar_chart(
-                    df["target_label"].value_counts()
-                )
-
-                # Download button
-                st.download_button(
-                    label="Download Classified CSV",
-                    data=response.content,
-                    file_name="classified_logs.csv",
-                    mime="text/csv"
-                )
-
-            else:
-                st.error(
-                    f"Classification failed. Status code: {response.status_code}"
-                )
