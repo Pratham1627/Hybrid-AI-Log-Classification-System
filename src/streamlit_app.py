@@ -1,5 +1,7 @@
 import sys
 import os
+import streamlit as st
+st.set_option('server.maxUploadSize', 50)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import streamlit as st
