@@ -3,7 +3,10 @@ from groq import Groq
 
 load_dotenv()
 
-groq = Groq()
+# new
+import os
+load_dotenv()
+groq = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 def classify_with_LLM(log_message):
     prompt = f'''Classify the log message into one of these categories:
