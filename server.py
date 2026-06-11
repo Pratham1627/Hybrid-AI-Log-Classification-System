@@ -2,7 +2,7 @@ import pandas as pd
 from fastapi import FastAPI, UploadFile, HTTPException, File
 from fastapi.responses import FileResponse
 
-from classify import classify
+from src.classify import classify
 
 app = FastAPI()
 
@@ -30,7 +30,7 @@ async def classify_logs(
         print(df.head())
 
         # Save the modified file
-        output_file = "resources/output.csv"
+        output_file = "src/resources/output.csv"
         df.to_csv(output_file, index=False)
         print("File saved to output.csv")
         return FileResponse(output_file, media_type="text/csv", filename="classified_logs.csv")

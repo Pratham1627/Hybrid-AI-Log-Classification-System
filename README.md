@@ -26,7 +26,7 @@ This project implements a hybrid log classification system, combining three comp
 
 3. **LLM (Large Language Models)**: Used for complex patterns when labeled training data is not available.
 
-![architecture](./resources/arch.png)
+![architecture](src/resources/arch.png)
 
 ---
 
